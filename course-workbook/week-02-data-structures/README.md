@@ -94,7 +94,12 @@ Complete this section during the weekly review.
   - How to handle exceptions and errors in Python, including the use of try-except blocks and specific exception types.
   - How to raise exceptions deliberately to signal errors in code.
   - How to raise custom exceptions for specific error conditions.
-- Thursday:
+- Thursday (21/10/2026):
+  - How to use context managers and the `with` statement to manage resources.
+  - How to create a simple context manager using a class with `__enter__` and `__exit__` methods.
+  - How to create a simple context manager using a generator function with the `contextlib` module.
+  - How to use decorators to modify the behavior of functions or methods.
+  - How to create a simple decorator that logs function calls.
 - Friday:
 
 ### What I can now do independently
@@ -107,6 +112,7 @@ Complete this section during the weekly review.
 - Wednesday:
   - Can handle exceptions and errors in Python, including the use of try-except blocks and specific exception types.
 - Thursday:
+  - Work with context managers and decorators to manage resources and modify function behavior.
 - Friday:
 
 ### What I still find difficult
