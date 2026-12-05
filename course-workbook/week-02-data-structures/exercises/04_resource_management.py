@@ -41,9 +41,25 @@ tasks = [
 output_path = Path("task_report.txt")
 
 # TODO: Implement write_tasks(filename, tasks).
-# TODO: Implement read_tasks(filename).
-# TODO: Write the sample tasks, read them back, and inspect the result.
+def write_tasks(filename, tasks):
+    with open(filename, "w") as f:
+        for task in tasks:
+            f.write(f"{task['title']}\n")
 
+# TODO: Implement read_tasks(filename).
+def read_tasks(filename):
+    try:
+        with open(filename, "r") as f:
+            content = f.read()
+            return content
+
+    except FileNotFoundError as not_found_error:
+        print(f"[Error]: {not_found_error}")
+
+# TODO: Write the sample tasks, read them back, and inspect the result.
+# write_tasks(output_path, tasks)
+# tasks = read_tasks(output_path)
+# print(tasks)
 
 # ---------------------------------------------------------------------------
 # Exercise 2 — Build a timing context manager
@@ -62,6 +78,24 @@ output_path = Path("task_report.txt")
 # TODO: Import contextmanager from contextlib and time.
 # TODO: Implement timer(label).
 
+from contextlib import contextmanager
+import time
+
+@contextmanager
+def timer(label: str):
+    start = time.perf_counter()
+    try:
+        yield
+    finally:
+        elapsed_time = (time.perf_counter() - start) * 1000
+        print(f"{label}: executed for {elapsed_time:.2f}ms")
+
+with timer("long running loop"):
+    total = 0
+    for i in range(1_000_001):
+        total += int(i)
+
+    print(f"total: {total}")
 
 # ---------------------------------------------------------------------------
 # Exercise 3 — Build a reusable logging decorator
@@ -80,8 +114,25 @@ output_path = Path("task_report.txt")
 # and returns a value. Check __name__ and the returned value.
 #
 # TODO: Import wraps from functools.
-# TODO: Implement log_execution(func).
+# TODO: Implement log_execution(func)
 
+from functools import wraps
+
+def log_execution(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"executing: {func.__name__}")
+        result = func(*args, **kwargs)
+        print(f"executed: {func.__name__}")
+        return result
+
+    return wrapper
+
+@log_execution
+def print_args(label, key1):
+    return [label, key1]
+
+print(print_args("cheese", key1="apple"))
 
 # ---------------------------------------------------------------------------
 # Exercise 4 — Integration: generate a task report
@@ -104,7 +155,17 @@ output_path = Path("task_report.txt")
 #
 # TODO: Implement generate_task_report(tasks).
 
+@log_execution
+def generate_task_report(tasks):
+    with timer("generate task report"):
+        report_str = "===== Tasks Report =====\n"
+        for task in tasks:
+            report_str += f"{task['title']}\n"
 
+        return report_str
+
+report = generate_task_report(tasks)
+print(report)
 # ---------------------------------------------------------------------------
 # Reflection — explain the mechanics
 # ---------------------------------------------------------------------------
