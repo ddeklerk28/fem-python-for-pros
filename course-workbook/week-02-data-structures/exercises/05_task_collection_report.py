@@ -52,17 +52,27 @@ output_path = Path("task_collection_report.txt")
 
 def get_completed_titles(tasks):
     # TODO: Use a list comprehension.
-    pass
+    return [
+        task['title'].upper()
+        for task in tasks
+        if task['status'] == "DONE"
+    ]
 
 
 def get_status_by_title(tasks):
     # TODO: Use a dictionary comprehension.
-    pass
+    return {
+        task["title"]: task["status"]
+        for task in tasks
+    }
 
 
 def get_unique_statuses(tasks):
     # TODO: Use a set comprehension.
-    pass
+    return {
+        task['status']
+        for task in tasks
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -81,8 +91,11 @@ def get_unique_statuses(tasks):
 
 def calculate_completed_hours(tasks):
     # TODO: Create a generator expression and consume it with sum().
-    pass
-
+    return sum(
+        task["estimated_hours"]
+        for task in tasks
+        if task["status"] == "DONE"
+    )
 
 # ---------------------------------------------------------------------------
 # Exercise 3 — Validate untrusted task data
@@ -107,8 +120,32 @@ def validate_tasks(tasks):
 
     # TODO: Validate each task and append a normalized dictionary.
     # Keep exception handling close to the operation that can raise the error.
+    for task in tasks:
+        try:
+            title = task["title"]
+            status = task["status"]
+            estimated_hours = task["estimated_hours"]
+
+            if isinstance(estimated_hours, bool) or isinstance(estimated_hours, float):
+                raise ValueError("Estimated hours must be a whole number")
+
+            estimated_hours = int(estimated_hours)
+
+            if estimated_hours < 0:
+                raise ValueError("Estimated hours cannot be negative")
+
+            valid_tasks.append({
+                "title": title.strip().title(),
+                "status": status,
+                "estimated_hours": estimated_hours
+            })
+
+        except (KeyError, ValueError) as error:
+            print(f"Invalid task: {error}")
+            continue
 
     return valid_tasks
+
 
 
 # ---------------------------------------------------------------------------
@@ -131,7 +168,16 @@ def validate_tasks(tasks):
 
 def build_report(tasks):
     # TODO: Combine the earlier functions into a readable report string.
-    pass
+    completed_task_titles = get_completed_titles(tasks)
+    completed_hours = calculate_completed_hours(tasks)
+    unique_statuses = get_unique_statuses(tasks)
+
+    return (
+        f"==== Task Report ====\n"
+        f"Completed Tasks: {', '.join(completed_task_titles)}\n"
+        f"Completed Hours: {completed_hours}\n"
+        f"Unique Statuses: {', '.join(sorted(unique_statuses))}\n"
+    )
 
 
 def write_report(filename, report):
@@ -154,8 +200,9 @@ def read_report(filename):
 # print(get_unique_statuses(tasks))
 # print(calculate_completed_hours(tasks))
 
-# valid_tasks = validate_tasks(untrusted_tasks)
-# report = build_report(valid_tasks)
+valid_tasks = validate_tasks(untrusted_tasks)
+report = build_report(valid_tasks)
+print(report)
 # write_report(output_path, report)
 # print(read_report(output_path))
 
