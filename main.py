@@ -1,42 +1,28 @@
-tasks = [
-    {"title": "Learn Python", "completed": True},
-    {"title": "Practice comprehensions", "completed": False},
-    {"title": "Review decorators", "completed": True},
-    {"title": "Build an application", "completed": False},
-]
+from functools import wraps
 
-titles = [
-    task["title"]
-    for task in tasks
-    if not task["completed"]
-]
+def log_invocations(func):
+    print(f"Decorating {func.__name__}")
 
-print(titles)
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Calling: {func.__name__}")
+        return func(*args, **kwargs)
 
-completed_tasks = {
-    task["title"]: task["completed"]
-    for task in tasks
-    if task["completed"]
-}
+    return wrapper
 
-print(completed_tasks)
+@log_invocations
+def add(a, b):
+    return a + b
 
-duplicate_tasks = [
-    {"title": "Learn Python", "completed": True},
-    {"title": "Learn Python", "completed": False},
-    {"title": "Practice SQL", "completed": True},
-    {"title": "Practice SQL", "completed": True},
-]
+# print(add(1, 2))
 
-unique_titles = {
-    task["title"]
-    for task in duplicate_tasks
-}
+numbers = [1, 2, 3, 4, 5]
+doubled = (n * 2 for n in numbers)
 
-print(unique_titles)
-
-numbers = (x * x for x in range(5))
-
-print(next(numbers))
-print(next(numbers))
-print(list(numbers))
+numbers.append(6)
+print(next(doubled))
+print(next(doubled))
+print(next(doubled))
+print(next(doubled))
+print(next(doubled))
+print(next(doubled))

@@ -146,8 +146,6 @@ def validate_tasks(tasks):
 
     return valid_tasks
 
-
-
 # ---------------------------------------------------------------------------
 # Exercise 4 — Integrate the results into a report
 # ---------------------------------------------------------------------------
@@ -174,20 +172,22 @@ def build_report(tasks):
 
     return (
         f"==== Task Report ====\n"
-        f"Completed Tasks: {', '.join(completed_task_titles)}\n"
-        f"Completed Hours: {completed_hours}\n"
-        f"Unique Statuses: {', '.join(sorted(unique_statuses))}\n"
+        f"Completed Tasks: {', '.join(completed_task_titles) or "No completed tasks"}\n"
+        f"Completed Hours: {completed_hours or "0"}\n"
+        f"Unique Statuses: {', '.join(sorted(unique_statuses)) or "No statuses available"}\n"
     )
 
-
+ENCODING = 'utf-8'
 def write_report(filename, report):
     # TODO: Write report to filename using a context manager.
-    pass
+    with open(filename, "w", encoding=ENCODING) as f:
+        f.write(report)
 
 
 def read_report(filename):
     # TODO: Read and return the report contents using a context manager.
-    pass
+    with open(filename, "r", encoding=ENCODING) as f:
+        return f.read()
 
 
 # ---------------------------------------------------------------------------
@@ -202,9 +202,8 @@ def read_report(filename):
 
 valid_tasks = validate_tasks(untrusted_tasks)
 report = build_report(valid_tasks)
-print(report)
-# write_report(output_path, report)
-# print(read_report(output_path))
+write_report(output_path, report)
+print(read_report(output_path))
 
 
 # ---------------------------------------------------------------------------

@@ -100,7 +100,8 @@ Complete this section during the weekly review.
   - How to create a simple context manager using a generator function with the `contextlib` module.
   - How to use decorators to modify the behavior of functions or methods.
   - How to create a simple decorator that logs function calls.
-- Friday:
+- Friday (22/10/2026):
+  - How to use comprehensions to create new collections from existing ones.
 
 ### What I can now do independently
 
@@ -114,11 +115,15 @@ Complete this section during the weekly review.
 - Thursday:
   - Work with context managers and decorators to manage resources and modify function behavior.
 - Friday:
+  - Create new collections using comprehensions, and explain the benefits of using comprehensions over traditional loops.
+  - Explain when comprehensions are appropriate and when they may reduce clarity.
 
 ### What I still find difficult
 
 - Tuesday (20/10/2026): 
   - Comprehensions will need some more practice to be able to use and read fluently
+- Thursday (21/10/2026):
+  - I forgot to return the function result in the wrapper function of the decorator, which caused the decorated function to return None instead of its expected result. I need to remember to return the result of the wrapped function in decorators.
 
 ### Questions to investigate
 
