@@ -58,27 +58,31 @@ Every exercise follows this cycle:
 Each week follows the same structure:
 
 ```text
-python-learning/
+course-workbook/
 ├── LEARNING_PLAN.md
 └── week-NN-topic/
     ├── README.md
     ├── exercises/
     │   ├── 01_first_outcome.py
-    │   └── 02_second_outcome.py
+    │   ├── 02_second_outcome.py
+    │   └── ...
     └── notes/
-        ├── concepts.md
-        ├── questions.md
-        └── weekly-review.md
+        ├── 01_First_Topic.md
+        ├── 02_Second_Topic.md
+        └── ...
 ```
 
 ### Responsibilities
 
 - `LEARNING_PLAN.md`: Overall learning principles, curriculum progression, and current checkpoint.
-- `README.md`: Weekly objective, outcomes, exercise sequence, acceptance criteria, and definition of done.
-- `exercises/`: Numbered implementations demonstrating individual outcomes.
-- `concepts.md`: Explanations of concepts and important discoveries.
-- `questions.md`: Unresolved questions and topics to investigate.
-- `weekly-review.md`: Assessment, reflections, and decisions for the following week.
+- `README.md`: Weekly objective, outcomes, exercise sequence, acceptance criteria, definition of done, and weekly reflection.
+- `exercises/`: Numbered Python implementations (`01_...py`–`05_...py`, plus optional review exercises) demonstrating individual outcomes.
+- `notes/`: Numbered daily lesson guides (`01_Topic_Title.md`–`05_Topic_Title.md`), each following the same five sections:
+  - `## Learning Outcomes`
+  - `## Learn - 30 minutes`
+  - `## Practice - 30 minutes`
+  - `## Acceptance Criteria`
+  - `## Scope Notes`
 
 ### Commit convention
 
@@ -128,6 +132,18 @@ Correctness matters, but so does the ability to explain the implementation indep
 | Thursday | Context managers and decorators | `04_resource_management.py` |
 | Friday | Comprehensions and integrated collection processing | `05_task_collection_report.py` |
 
+### Week 03 — Types, Pydantic, and Intro to Testing
+
+**Weekly outcome:** Build a typed, Pydantic-validated task batch processor verified by a Pytest suite and passing static type checks.
+
+| Day | Topic | Exercise |
+|---|---|---|
+| Monday | Type hints and modern annotations | `01_task_type_hints.py` |
+| Tuesday | Static type checking (`mypy` / `pyright`) | `02_static_type_checking.py` |
+| Wednesday | Data validation with Pydantic | `03_task_models.py` |
+| Thursday | Introduction to Pytest | `04_test_task_validation.py` |
+| Friday | Integration: typed, validated, tested task processor | `05_typed_task_processor.py` |
+
 These are planned learning stages, not mandatory deadlines. The sequence can be adjusted based on the week's progress.
 
 ## 8. Progress Tracking
@@ -143,27 +159,18 @@ Completion of an exercise does not automatically establish mastery.
 
 ## 9. Current Checkpoint
 
-**Week 01 — Review completed**
+**Week 02 — Review completed**
 
-Week 01's weekly review is complete. The next session is Week 02, Day 01 — Tuples, sets, and dictionaries.
+Week 02's cumulative review (Questions 1–6, including `06_week2_review.py`) is complete. The next session is **Week 03, Day 01 — Type hints and modern annotations**.
 
-Exercise: `01_primitive_task_summary.py`
+Demonstrated understanding in Week 02:
 
-Implemented concepts:
-
-- Assigning primitive values to names.
-- Using names in expressions and f-strings.
-- Calculating a derived percentage.
-- Representing task properties using strings, numbers, and a boolean.
-
-Demonstrated understanding:
-
-- Names bind to objects.
-- Reassignment changes a name's binding.
-- Multiple names can refer to the same mutable object.
-- Mutation and reassignment are different operations.
-- Integers are immutable; lists are mutable.
-- List `.copy()` creates a shallow copy, not a deep copy.
+- Selecting and combining lists, tuples, sets, and dictionaries with trade-offs in mind.
+- Call-by-sharing: mutation vs. rebinding local parameters.
+- Exception propagation across call stacks and per-item recovery inside batch loops.
+- Generator-based context managers (`@contextmanager` + `try/finally`) and `@wraps` decorators.
+- Lazy generator expressions vs. eager comprehensions.
+- Boundary validation without mutating caller-owned dictionaries (including `bool` vs. `int` guards).
 
 Important learning decision:
 
