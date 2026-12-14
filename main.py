@@ -1,28 +1,14 @@
-from functools import wraps
+def slugify(name: str, delimiter: str = "-") -> str:
+    return name.strip().lower().replace(" ", delimiter)
 
-def log_invocations(func):
-    print(f"Decorating {func.__name__}")
+print(slugify("dirk de Klerk"))
+print(slugify.__annotations__)
 
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        print(f"Calling: {func.__name__}")
-        return func(*args, **kwargs)
+def split_tags(raw: str) -> list[str]:
+    return [
+        tag.strip()
+        for tag in raw.split(",")
+    ]
 
-    return wrapper
-
-@log_invocations
-def add(a, b):
-    return a + b
-
-# print(add(1, 2))
-
-numbers = [1, 2, 3, 4, 5]
-doubled = (n * 2 for n in numbers)
-
-numbers.append(6)
-print(next(doubled))
-print(next(doubled))
-print(next(doubled))
-print(next(doubled))
-print(next(doubled))
-print(next(doubled))
+print(split_tags("blue,apple,tree,   erer "))
+print(type(split_tags))

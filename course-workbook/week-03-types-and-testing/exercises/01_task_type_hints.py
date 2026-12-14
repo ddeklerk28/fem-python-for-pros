@@ -10,7 +10,7 @@ Learning outcomes:
 - Observe the difference between Python type annotations and runtime enforcement.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 
 # ---------------------------------------------------------------------------
 # Sample data
@@ -36,10 +36,17 @@ tasks_by_id = {
 #
 # TODO: Define TaskData and implement get_task_title with full type hints.
 
+type TaskData = dict[str, str | int | bool]
 
-def get_task_title(tasks, task_id):
-    pass
+def get_task_title(tasks: dict[int, TaskData], task_id: int) -> str | None:
+    if task_id in tasks.keys():
+        task = tasks[task_id]
 
+        return task["title"]
+
+    return None
+
+get_task_title(tasks_by_id, 101)
 
 # ---------------------------------------------------------------------------
 # Exercise 2 — Tuple return & collection annotations
@@ -52,9 +59,20 @@ def get_task_title(tasks, task_id):
 # TODO: Implement summarize_hours with full type hints.
 
 
-def summarize_hours(tasks):
-    pass
+def summarize_hours(tasks: Iterable[TaskData]) -> tuple[int, int]:
+    total_hours = 0
+    completed_hours = 0
 
+    for task in tasks:
+        if task["done"]:
+            completed_hours += task["hours"]
+
+        total_hours += task["hours"]
+
+    return total_hours, completed_hours
+
+test_tasks = tasks_by_id.values()
+print(summarize_hours(test_tasks))
 
 # ---------------------------------------------------------------------------
 # Exercise 3 — Higher-order function with Callable
@@ -71,10 +89,19 @@ def summarize_hours(tasks):
 # TODO: Implement filter_tasks with full type hints.
 
 
-def filter_tasks(tasks, predicate):
-    pass
+def filter_tasks(tasks: Iterable[TaskData], predicate: Callable[[TaskData], bool]) -> list[TaskData]:
+    return [
+        task
+        for task in tasks
+        if predicate(task)
+    ]
 
+filtered_tasks = filter_tasks(
+    tasks_by_id.values(),
+    lambda task: not task["done"]
+)
 
+print(filtered_tasks)
 # ---------------------------------------------------------------------------
 # Exercise 4 — Runtime vs. static reality check
 # ---------------------------------------------------------------------------
@@ -84,7 +111,8 @@ def filter_tasks(tasks, predicate):
 #    Does Python raise a TypeError, or does it run normally? Why?
 #
 # TODO: Run your experiments below.
-
+print(get_task_title.__annotations__)
+print(get_task_title(tasks_by_id, "101"))
 
 # ---------------------------------------------------------------------------
 # Reflection — explain the mechanics
